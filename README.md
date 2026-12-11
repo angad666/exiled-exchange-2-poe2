@@ -1,19 +1,24 @@
-# ![Perfect Jewelers Orb](./renderer/public/images/jeweler.png) Exiled Exchange 2
+# ![Perfect Jewelers Orb](./renderer/public/images/jeweler.png) Exiled Exchange 2 — PoE2 1.0 build
 
-[![GitHub Downloads (specific asset, latest release)](https://img.shields.io/github/downloads/kvan7/exiled-exchange-2/latest/Exiled-Exchange-2-Setup-0.16.3.exe?style=plastic&link=https%3A%2F%2Ftooomm.github.io%2Fgithub-release-stats%2F%3Fusername%3Dkvan7%26repository%3DExiled-Exchange-2)](https://tooomm.github.io/github-release-stats/?username=kvan7&repository=Exiled-Exchange-2)
-[![GitHub Tag](https://img.shields.io/github/v/tag/kvan7/exiled-exchange-2?style=plastic&label=latest%20version)](https://github.com/Kvan7/Exiled-Exchange-2/releases/latest)
-[![GitHub commits since latest release (branch)](https://img.shields.io/github/commits-since/kvan7/exiled-exchange-2/latest/dev?style=plastic)](https://github.com/Kvan7/Exiled-Exchange-2/commits/dev/)
-[![Translation status](https://translate.codeberg.org/widget/exiled-exchange-2/svg-badge.svg)](https://translate.codeberg.org/engage/exiled-exchange-2/)
+This is [Exiled Exchange 2](https://github.com/Kvan7/Exiled-Exchange-2) by Kvan7 (the Path of Exile 2
+fork of [Awakened PoE Trade](https://github.com/SnosMe/awakened-poe-trade)), built from its latest
+source with fixes for Path of Exile 2 1.0 items. Hotkeys, settings and behaviour are the same as the
+official app.
 
-Path of Exile 2 overlay program for price checking items, among many other loved features.
+**Download:** grab `Exiled-Exchange-2-Setup-*.exe` from the
+[latest release](https://github.com/angad666/exiled-exchange-2-poe2/releases/latest) and run it.
+Installing over the official app keeps your settings. Windows may show a SmartScreen warning
+because the installer isn't code-signed: click *More info → Run anyway*.
 
-Fork of [Awakened PoE Trade](https://github.com/SnosMe/awakened-poe-trade).
+Updates for this build come from this repository's releases, not the official one.
 
-The ONLY official download sites are <https://kvan7.github.io/Exiled-Exchange-2/download> or <https://github.com/Kvan7/Exiled-Exchange-2/releases>, any other locations are not official and may be malicious.
+### What's different from the official release
+
+- Includes the official app's unreleased 1.0 preparation (its `dev` branch).
 
 ## Moving from POE1/Awakened PoE Trade
 
-1. Download latest release from [releases](https://github.com/Kvan7/exiled-exchange-2/releases)
+1. Download latest release from [releases](https://github.com/angad666/exiled-exchange-2-poe2/releases/latest)
 2. Run installer
 3. Run Exiled Exchange 2
 4. Launch PoE2 to generate correct files

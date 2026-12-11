@@ -7,13 +7,13 @@
       <div class="flex gap-2">
         <a
           class="border-b"
-          href="https://github.com/Kvan7/exiled-exchange-2/releases"
+          href="https://github.com/angad666/exiled-exchange-2-poe2/releases"
           target="_blank"
           >{{ t("app.release_notes") }}</a
         >
         <a
           class="border-b"
-          href="https://github.com/Kvan7/exiled-exchange-2/issues"
+          href="https://github.com/angad666/exiled-exchange-2-poe2/issues"
           target="_blank"
           >{{ t("app.report_bug") }}</a
         >
@@ -73,7 +73,7 @@ function checkForUpdates() {
 }
 
 function openDownloadPage() {
-  window.open("https://github.com/Kvan7/exiled-exchange-2/releases");
+  window.open("https://github.com/angad666/exiled-exchange-2-poe2/releases");
 }
 
 function quitAndInstall() {
