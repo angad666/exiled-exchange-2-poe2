@@ -8,6 +8,7 @@ import type { ItemCheckWidget } from "./item-check/widget";
 import type { ItemSearchWidget } from "./item-search/widget";
 import { registry as widgetRegistry } from "./overlay/widget-registry.js";
 import { LibraryWidget } from "./library/widget";
+import { defaultWealthWidget } from "./wealth/widget";
 
 const _config = shallowRef<Config | null>(null);
 let _lastSavedConfig: Config | null = null;
@@ -700,6 +701,15 @@ function upgradeConfig(_config: Config): Config {
     itemCheck.filterBladeKey = null;
 
     config.configVersion = 36;
+  }
+
+  // PoE2 1.0 fork: wealth tracker widget. Keyed on presence, not configVersion, so it
+  // survives upstream adding its own config versions.
+  if (!config.widgets.some((w) => w.wmType === "wealth")) {
+    config.widgets.push({
+      ...defaultWealthWidget(),
+      wmId: Math.max(0, ...config.widgets.map((_) => _.wmId)) + 1,
+    });
   }
   /* eslint-enable */
 

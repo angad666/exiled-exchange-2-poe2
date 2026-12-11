@@ -43,14 +43,24 @@ export class HttpProxy {
         }
       }
 
+      // Wealth tracker: the renderer passes the user's POESESSID in a custom header (fetch can't
+      // set Cookie). Only sent to GGG hosts, only in the expected 32-hex-digit form.
+      const sessid = req.headers["x-poe-sessid"];
+      delete req.headers["x-poe-sessid"];
+      const withSession =
+        official &&
+        typeof sessid === "string" &&
+        /^[0-9a-f]{32}$/i.test(sessid);
+
       const proxyReq = net.request({
         url: "https://" + req.url.slice("/proxy/".length),
         method: req.method,
         headers: {
           ...req.headers,
           "user-agent": app.userAgentFallback,
+          ...(withSession ? { cookie: `POESESSID=${sessid}` } : {}),
         },
-        useSessionCookies: true,
+        useSessionCookies: !withSession,
         referrerPolicy: "no-referrer-when-downgrade",
       });
       proxyReq.addListener("response", (proxyRes) => {

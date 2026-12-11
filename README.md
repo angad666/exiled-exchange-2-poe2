@@ -15,6 +15,10 @@ Updates for this build come from this repository's releases, not the official on
 ### What's different from the official release
 
 - Includes the official app's unreleased 1.0 preparation (its `dev` branch).
+- **Wealth tracker** (coins icon in the widget menu): stash net worth over time, per-tab breakdown,
+  top items and currency per hour, valued with poe.ninja prices. It reads your stash the way PoE1
+  trackers do (pathofexile.com stash endpoint + your POESESSID). GGG doesn't serve PoE2 stashes
+  there yet; until it does, the tracker says so and stays idle. It never uses the trade site.
 
 ## Moving from POE1/Awakened PoE Trade
 

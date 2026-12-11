@@ -90,46 +90,64 @@ with the official EE2 install.
 
 ## Wealth tracker
 
-Code: `renderer/src/web/wealth/` (widget `wealth`, registered in
-`renderer/src/web/overlay/widget-registry.ts`, default instance + config migration in
-`renderer/src/web/Config.ts`, strings in `renderer/public/data/en/app_i18n.json` under `wealth`).
+Code: `renderer/src/web/wealth/` (widget `wealth`, single instance, coins icon in the widget menu;
+registered in `renderer/src/web/overlay/widget-registry.ts`; added to existing configs by a
+presence check at the end of `upgradeConfig` in `renderer/src/web/Config.ts`; strings under `wealth`
+in `renderer/public/data/en/app_i18n.json`; tests in `renderer/specs/web/wealth.test.ts`).
 
-### Why it reads public tabs through the trade site (researched 2026-12-11)
+### Owner's rule: never use the trade API for this
 
-- GGG's official API (`/developer/docs/reference`) documents stashes as **"Account Stashes (PoE1
-  only)"**; PoE2 only has characters/leagues/ladders. GGG is also not accepting new OAuth apps.
-- The legacy POESESSID endpoints `pathofexile.com/character-window/get-stash-items` and
-  `get-characters` **ignore `realm=poe2`** and return the PoE1 account (tested in the owner's
-  logged-in browser: realm "pc" characters, PoE1 Standard tabs). pathofexile2.com has no
-  `character-window` and no account pages.
-- What works: `POST https://www.pathofexile.com/api/trade2/search/poe2/<league>` with
-  `filters.trade_filters.filters.account.input = "Name#1234"` and `sale_type: any`, no login
-  needed. It returns the items in the account's **public (premium) stash tabs**. Fetch results
-  (`/api/trade2/fetch/<ids>?query=<id>`) include `listing.stash.{name,x,y}` (tab name) and
-  `item.stackSize`. Private tabs are invisible; the widget says so.
-- Search returns at most **100 ids** per query (`total` can be larger), so the tracker splits the
-  query (category → priced/unpriced → rarity → price/ilvl/stack ranges) until each bucket is ≤ 100.
-- Rate limits seen 2026-12-11: search `Account 3:5`, `Ip 8:10,15:60,60:300`; fetch
-  `Account 6:4`, `Ip 12:4,16:12,100:300`. The tracker shares EE2's limiters
-  (`RATE_LIMIT_RULES` in `price-check/trade/common.ts`) and spaces its own requests so price
-  checks still work while a snapshot runs. Fetched items are cached by id, so later snapshots only
-  fetch new items (plus stackables older than 30 min).
+The tracker must **not** query `/api/trade2/*` (owner doesn't want their IP rate-limited by the
+trade site). A trade-search version was built and run once on 2026-12-11 and was stopped and
+deleted at the owner's request. Data comes only from a stash endpoint; prices from poe.ninja.
+`grep -rn "trade2\|RATE_LIMIT_RULES" renderer/src/web/wealth` must stay empty.
 
-### Valuation
+### Data source: the PoE1 stash endpoint, assumed to work the same for PoE2
+
+- `GET https://www.pathofexile.com/character-window/get-stash-items?accountName=<Name#1234>&realm=poe2&league=<league>&tabs=1&tabIndex=0`
+  (tab list + tab 0 items), then `tabs=0&tabIndex=<i>` for each selected tab. Auth: POESESSID
+  cookie. Exactly the PoE1 contract; `stash.ts` (`readStash`) is written against it.
+- The POESESSID is typed into the widget settings (stored in the local config only). The renderer
+  sends it as header `x-poe-sessid`; `main/src/proxy.ts` turns that into `Cookie: POESESSID=...`
+  only for the official GGG hosts and only if it is 32 hex digits.
+- Pacing: ≥ 1.5 s between requests plus the endpoint's own `x-rate-limit-*` headers (own limiter
+  set, not the trade one). One request per selected tab per snapshot; the Tabs view's "Read"
+  checkboxes (`ignoredTabs`) skip tabs entirely.
+- **Status 2026-12-11: GGG does not serve PoE2 stashes there.** The endpoint ignores `realm=poe2`
+  and returns the PoE1 account (PoE2 Standard shares the name "Standard"). GGG's official API also
+  documents stashes as "PoE1 only", and pathofexile2.com has no `character-window`. So every run
+  checks the items: PoE2 items carry `realm: "poe2"`; a response with items but no such marker is
+  PoE1, and the run stops at that first response (`RealmMismatchError`, widget shows `err_realm`,
+  auto snapshots pause until a manual run). Owner's decision: if GGG enables it, we use it;
+  otherwise the tracker stays unused.
+- **Test after the 1.0 launch** (league with a PoE2-only name): logged in to pathofexile.com, open
+  `.../character-window/get-stash-items?accountName=<Name%231234>&realm=poe2&league=<1.0 league name>&tabs=1&tabIndex=0`.
+  PoE2 tab names/items with `"realm": "poe2"` → set account + POESESSID in the widget and take a
+  snapshot. Also re-check https://www.pathofexile.com/developer/docs/reference for PoE2 stash
+  support (OAuth would need a registered client; GGG wasn't accepting applications).
+
+### Valuation (`value.ts`)
 
 1. poe.ninja price from EE2's price DB (`usePoeninja().findPriceByQuery`, values in divines) ×
    stack size. Keys: uniques `{ns:"UNIQUE", name, variant: baseType}`, gems `{ns:"GEM"}`,
    everything else `{ns:"ITEM", name: baseType}`; uncut gems `"Uncut Skill Gem (Level N)"`.
-2. Otherwise the listing's asking price (`listing.price`, converted through ninja currency rates).
-3. Otherwise "unvalued" (counted, not added).
+2. Otherwise the price note (`~price 5 exalted`, `~b/o 1/10 divine`) on the item, else on the tab
+   name, converted through ninja currency rates (setting "Value items poe.ninja doesn't price…").
+3. Otherwise unvalued (counted, not added).
 
-EE2 only loads ninja prices for leagues it marks popular on the pc realm; Standard on PoE2 had
-exchange items (currency, runes, essences, uncut gems...) but no uniques on 2026-12-11.
+EE2 loads ninja prices only for leagues it marks popular on the pc realm. PoE2 Standard had exchange
+items (currency, runes, essences, uncut gems...) but no uniques on 2026-12-11.
 
-### Storage
+### Storage and UI
 
-`localStorage` key `ee2-wealth-v1:<league>:<account>` → `{ items, snapshots, sessionStart }`.
-Snapshots keep totals only (total, per tab, per category, counts); items keep the latest fetch.
+`localStorage` key `ee2-wealth-v2:<league>:<account>` → `{ tabs, items, snapshots, sessionStart }`.
+Snapshots keep totals only (total, per tab, per group, counts); `items` keeps the valued items of
+the last snapshot (max 3000). UI: net worth (div + ex), session change and per hour, history chart
+(24h/7d/all), Tabs view (read toggles, value, share), Top items view, settings (account,
+POESESSID, auto snapshot interval, default off; min value; price-note toggle; clear history).
+
+Not done yet: a function-key hotkey to open the widget (owner prefers F-keys), character
+inventories (`character-window/get-items`), i18n for other languages (they fall back to English).
 
 ## Owner preferences
 
@@ -143,6 +161,8 @@ Snapshots keep totals only (total, per tab, per category, counts); items keep th
 
 - 2026-12-11 `1fcc9bec` Package as standalone PoE2 1.0 build: version 1.0.201, About-page links and
   updater point here, runAsNode fuse off, README header.
-- 2026-12-11 Wealth tracker: in progress (see "Wealth tracker"). Not released yet.
-- No installer has been released from this repo yet. Next: finish tracker → test against PoE2
-  Standard / the 1.0 league with real public tabs → 1.0 item checklist above → release v1.0.201.
+- 2026-12-11 Wealth tracker on the stash endpoint (see "Wealth tracker"): built, unit-tested
+  (13 tests), renders in the overlay; never run against a live PoE2 stash because GGG doesn't
+  serve one yet. Upstream test `specs/web/client-log.test.ts` already fails on upstream `dev`.
+- No installer has been released from this repo yet. Next: after 1.0 launches, run the stash
+  endpoint test above; work through the 1.0 checklist; then release v1.0.201.
