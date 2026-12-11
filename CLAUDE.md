@@ -63,7 +63,10 @@ Easiest path is CI (`.github/workflows/main.yml`): on every push to `master` it 
 Linux and Mac installers and uploads them **only if a draft release for that version exists**
 (`electron-builder -p onTagOrDraft`).
 
-1. Bump `main/package.json` version (e.g. 1.0.202), commit, update Status below.
+1. Bump the version in all five places upstream's `versionCheck.py` checks (CI fails otherwise):
+   `main/package.json`, `main/package-lock.json` (top + `packages[""]`), the `Setup-x.y.z` name in
+   `README.md`, the first option in `.github/ISSUE_TEMPLATE/bug-report.yml`, `appVersion` in
+   `docs/.vitepress/config.js`. Run `python versionCheck.py`. Commit, update Status below.
 2. `gh release create v1.0.202 --draft --title "v1.0.202" --notes "..." -R angad666/exiled-exchange-2-poe2`
 3. `git push fork poe2-1.0:master` → wait for the Build workflow → check the draft has
    `Exiled-Exchange-2-Setup-1.0.202.exe`, the portable exe and `latest.yml`.
@@ -163,6 +166,6 @@ inventories (`character-window/get-items`), i18n for other languages (they fall 
   updater point here, runAsNode fuse off, README header.
 - 2026-12-11 Wealth tracker on the stash endpoint (see "Wealth tracker"): built, unit-tested
   (13 tests), renders in the overlay; never run against a live PoE2 stash because GGG doesn't
-  serve one yet. Upstream test `specs/web/client-log.test.ts` already fails on upstream `dev`.
+  serve one yet. `specs/web/client-log.test.ts` fails locally on Windows (also on upstream `dev`) but passes in CI.
 - No installer has been released from this repo yet. Next: after 1.0 launches, run the stash
   endpoint test above; work through the 1.0 checklist; then release v1.0.201.
