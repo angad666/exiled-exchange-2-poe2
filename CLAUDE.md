@@ -59,8 +59,8 @@ npx eslint src                               # (in renderer) CI runs lint; keep 
 
 ## Release
 
-Easiest path is CI (`.github/workflows/main.yml`): on every push to `master` it builds Windows,
-Linux and Mac installers and uploads them **only if a draft release for that version exists**
+Easiest path is CI (`.github/workflows/main.yml`): on every push to `master` it builds Windows
+and Linux installers (Mac dropped on the fork: GitHub no longer offers `macos-14` runners) and uploads them **only if a draft release for that version exists**
 (`electron-builder -p onTagOrDraft`).
 
 1. Bump the version in all five places upstream's `versionCheck.py` checks (CI fails otherwise):
