@@ -2052,6 +2052,7 @@ export function getMaxSockets(item: ParsedItem) {
     case ItemCategory.Warstaff:
     case ItemCategory.Staff:
     case ItemCategory.Talisman:
+    case ItemCategory.Trap:
       return 2;
     case ItemCategory.Helmet:
     case ItemCategory.Shield:
@@ -2068,7 +2069,9 @@ export function getMaxSockets(item: ParsedItem) {
     case ItemCategory.Wand:
     case ItemCategory.Buckler:
     case ItemCategory.Sceptre:
-    case ItemCategory.Trap:
+    case ItemCategory.TowerShield:
+    case ItemCategory.Targe:
+    case ItemCategory.CrestShield:
       return 1;
     default:
       return 0;
@@ -2086,6 +2089,9 @@ export function isArmourOrWeaponOrCaster(
     case ItemCategory.Shield:
     case ItemCategory.Focus:
     case ItemCategory.Buckler:
+    case ItemCategory.TowerShield:
+    case ItemCategory.Targe:
+    case ItemCategory.CrestShield:
       return "armour";
     case ItemCategory.OneHandedAxe:
     case ItemCategory.OneHandedMace:

@@ -65,7 +65,11 @@ export enum ItemCategory {
   Talisman = "Talisman",
   Augment = "Augment",
   Wombgift = "BrequelFruit",
-  Trap = "Trap",
+  Trap = "TrapTool",
+  TowerShield = "Tower Shield",
+  Targe = "Targe",
+  CrestShield = "Crest Shield",
+  AssassinCoin = "AssassinCoin",
 }
 
 export const WEAPON_ONE_HANDED_MELEE = new Set([
@@ -82,7 +86,6 @@ export const WEAPON_ONE_HANDED_MELEE = new Set([
 export const WEAPON_ONE_HANDED = new Set([
   ItemCategory.Sceptre,
   ItemCategory.Wand,
-  ItemCategory.Trap, // check this
   ...WEAPON_ONE_HANDED_MELEE,
 ]);
 
@@ -97,6 +100,7 @@ export const WEAPON_TWO_HANDED_MELEE = new Set([
 export const MARTIAL_WEAPON = new Set([
   ItemCategory.Bow,
   ItemCategory.Crossbow,
+  ItemCategory.Trap,
   ...WEAPON_ONE_HANDED_MELEE,
   ...WEAPON_TWO_HANDED_MELEE,
 ]);
@@ -116,6 +120,9 @@ export const ARMOUR = new Set([
   ItemCategory.Shield,
   ItemCategory.Focus,
   ItemCategory.Buckler,
+  ItemCategory.TowerShield,
+  ItemCategory.Targe,
+  ItemCategory.CrestShield,
 ]);
 
 export const ACCESSORY = new Set([
@@ -137,6 +144,7 @@ export const GRANTS_SKILL = new Set([
   ItemCategory.Spear,
   ItemCategory.Shield,
   ItemCategory.Buckler,
+  ItemCategory.Trap,
 ]);
 
 export const GEM = new Set([
@@ -144,6 +152,15 @@ export const GEM = new Set([
   ItemCategory.MetaGem,
   ItemCategory.SupportGem,
   // ItemCategory.UncutGem,
+]);
+
+export const SHIELD = new Set([
+  ItemCategory.Shield,
+  ItemCategory.Focus,
+  ItemCategory.Buckler,
+  ItemCategory.TowerShield,
+  ItemCategory.Targe,
+  ItemCategory.CrestShield,
 ]);
 
 export enum ItemEditorType {
