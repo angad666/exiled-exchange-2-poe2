@@ -167,5 +167,10 @@ inventories (`character-window/get-items`), i18n for other languages (they fall 
 - 2026-12-11 Wealth tracker on the stash endpoint (see "Wealth tracker"): built, unit-tested
   (13 tests), renders in the overlay; never run against a live PoE2 stash because GGG doesn't
   serve one yet. `specs/web/client-log.test.ts` fails locally on Windows (also on upstream `dev`) but passes in CI.
+- 2026-12-14 `f3c03dc7` Merged upstream **master** at v1.0.101 (upstream merged dev into master; 1.0
+  data updates day 1+2, new shield types, trap fix, Assassin coin). Our version stays 1.0.201 (above
+  upstream's 1.0.101). Kept upstream's macos-15 CI job. Upstream now releases from master, so take
+  updates with `git merge origin/master`. Installed locally on the desktop from
+  `main/dist/Exiled Exchange 2 Setup 1.0.201.exe` (/S over the official app; settings kept).
 - No installer has been released from this repo yet. Next: after 1.0 launches, run the stash
   endpoint test above; work through the 1.0 checklist; then release v1.0.201.
