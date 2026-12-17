@@ -177,6 +177,9 @@ inventories (`character-window/get-items`), i18n for other languages (they fall 
   characters, item filters, currency exchange). `pathofexile2.com/character-window/...` serves the
   site homepage (no endpoint). Unauthenticated curl to `www.pathofexile.com/character-window` gets a
   Cloudflare challenge, so the live test must be done logged in (browser or the widget itself).
-  Live test with the owner's session still pending.
+  Live test, logged in, `realm=poe2&league=Conquerors of Wraeclast`: `{"error":{"code":2,"message":
+  "Invalid query"}}`, i.e. the endpoint looks the league up among PoE1 leagues. **Result: PoE2
+  stashes are not served after 1.0.** Tracker stays dormant; re-test only if GGG announces PoE2
+  stash API support (watch the "(PoE1 only)" label in the developer reference).
 - No installer has been released from this repo yet. Next: after 1.0 launches, run the stash
   endpoint test above; work through the 1.0 checklist; then release v1.0.201.
