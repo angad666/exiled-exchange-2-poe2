@@ -183,5 +183,11 @@ inventories (`character-window/get-items`), i18n for other languages (they fall 
   Device Storage), confirming `realm=poe2` is ignored. **Result: PoE2
   stashes are not served after 1.0.** Tracker stays dormant; re-test only if GGG announces PoE2
   stash API support (watch the "(PoE1 only)" label in the developer reference).
-- No installer has been released from this repo yet. Next: after 1.0 launches, run the stash
-  endpoint test above; work through the 1.0 checklist; then release v1.0.201.
+- 2026-12-17 Merged upstream **master** at v1.0.103 (data update with the remaining 1.0 uniques,
+  waystone tier/mod fix, map 8-mod filter, item check in the price-check window, config v37).
+  Version 1.0.202. Checked against poe2wiki Cargo (`items`, `release_version="1.0.0"`, rarity
+  Unique): all 62 droppable 1.0 uniques are in `items.ndjson` and every explicit line matches a
+  `stats.ndjson` matcher (wiki splits multi-line stats over `<br>`; Abyssus wording differs from
+  the wiki, game data is right). Not in data: Echo of Kalandra, Gatecrasher, Graveturn Bell
+  (`drop_enabled=0` on the wiki). No uniques removed by the update.
+- Next: work through the rest of the 1.0 checklist.
