@@ -190,4 +190,7 @@ inventories (`character-window/get-items`), i18n for other languages (they fall 
   `stats.ndjson` matcher (wiki splits multi-line stats over `<br>`; Abyssus wording differs from
   the wiki, game data is right). Not in data: Echo of Kalandra, Gatecrasher, Graveturn Bell
   (`drop_enabled=0` on the wiki). No uniques removed by the update.
+- 2026-12-17 **v1.0.202 released** (first release from this repo), built by CI. The first CI run
+  skipped uploads ("release doesn't exist") because the repo's default Actions token is read-only
+  and can't see drafts; fixed by `permissions: contents: write` in `.github/workflows/main.yml`.
 - Next: work through the rest of the 1.0 checklist.
