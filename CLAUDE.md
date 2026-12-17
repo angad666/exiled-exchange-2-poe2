@@ -178,7 +178,9 @@ inventories (`character-window/get-items`), i18n for other languages (they fall 
   site homepage (no endpoint). Unauthenticated curl to `www.pathofexile.com/character-window` gets a
   Cloudflare challenge, so the live test must be done logged in (browser or the widget itself).
   Live test, logged in, `realm=poe2&league=Conquerors of Wraeclast`: `{"error":{"code":2,"message":
-  "Invalid query"}}`, i.e. the endpoint looks the league up among PoE1 leagues. **Result: PoE2
+  "Invalid query"}}`, i.e. the endpoint looks the league up among PoE1 leagues. Same with
+  `league=Standard` returns the PoE1 Standard stash (PoE1 remove-only tabs such as Legion, Map
+  Device Storage), confirming `realm=poe2` is ignored. **Result: PoE2
   stashes are not served after 1.0.** Tracker stays dormant; re-test only if GGG announces PoE2
   stash API support (watch the "(PoE1 only)" label in the developer reference).
 - No installer has been released from this repo yet. Next: after 1.0 launches, run the stash
