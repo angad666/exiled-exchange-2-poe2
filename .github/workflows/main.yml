@@ -10,6 +10,10 @@ on:
       - 'docs/**'
       - README.md
 
+# Fork: the repo default token is read-only; electron-builder needs write to see and upload to draft releases.
+permissions:
+  contents: write
+
 jobs:
   renderer:
     runs-on: ubuntu-latest
