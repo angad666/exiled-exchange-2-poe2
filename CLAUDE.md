@@ -172,5 +172,11 @@ inventories (`character-window/get-items`), i18n for other languages (they fall 
   upstream's 1.0.101). Kept upstream's macos-15 CI job. Upstream now releases from master, so take
   updates with `git merge origin/master`. Installed locally on the desktop from
   `main/dist/Exiled Exchange 2 Setup 1.0.201.exe` (/S over the official app; settings kept).
+- 2026-12-17 Re-checked PoE2 stash access after 1.0: GGG's API reference still labels Account
+  Stashes and Public Stashes "(PoE1 only)" (realm list: xbox/sony; poe2 only on leagues, ladder,
+  characters, item filters, currency exchange). `pathofexile2.com/character-window/...` serves the
+  site homepage (no endpoint). Unauthenticated curl to `www.pathofexile.com/character-window` gets a
+  Cloudflare challenge, so the live test must be done logged in (browser or the widget itself).
+  Live test with the owner's session still pending.
 - No installer has been released from this repo yet. Next: after 1.0 launches, run the stash
   endpoint test above; work through the 1.0 checklist; then release v1.0.201.
