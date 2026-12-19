@@ -193,4 +193,8 @@ inventories (`character-window/get-items`), i18n for other languages (they fall 
 - 2026-12-17 **v1.0.202 released** (first release from this repo), built by CI. The first CI run
   skipped uploads ("release doesn't exist") because the repo's default Actions token is read-only
   and can't see drafts; fixed by `permissions: contents: write` in `.github/workflows/main.yml`.
+- 2026-12-19 Merged upstream **master** at v1.0.104 (Mageblood price-check stat fix #1128, new
+  FullCampaign specs). Version 1.0.203, released. Prices need no repo update: EE2 fetches poe.ninja
+  data live through `api.exiledexchange2.dev/proxy` (Prices.ts). Upstream `dev` also has an
+  item-drop.json refresh and drops the bundled copy (fetched from the proxy); not on master yet.
 - Next: work through the rest of the 1.0 checklist.
