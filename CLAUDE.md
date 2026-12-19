@@ -204,4 +204,12 @@ inventories (`character-window/get-items`), i18n for other languages (they fall 
   of Absolution, Reverie, The Biting Gale, Vow of Naoma (plain + Runemastered base). Other languages still nameless.
   Check after every upstream data update: trade-data uniques minus `items.ndjson` UNIQUE names should be empty,
   and no UNIQUE row without a name; an upstream data update may overwrite these lines (take theirs if named).
+- 2026-12-19 **v1.0.205**: 70 uniques had no art (`%NOT_FOUND%`): dataParser's image_provider takes icons from
+  trade listings in the old "Fate of the Vaal" league, where 1.0 uniques have none (GGG's gen/image URLs are signed,
+  so they can't be built). Art for 60 of them is taken from the game files instead (patch 1.0.0.5.3:
+  UniqueStashLayout -> ItemVisualIdentity.DDSFile, DDS -> PNG at 47 px per cell, as GGG's scale 1) and shipped in
+  `renderer/public/images/uniques/`; their `icon` is `/images/uniques/<File>.png` in every language. Still without art
+  (no name -> art link in the game data): Caged Mammoth, Demigod's Virtue, Eshtera's Path, Molten Tenet, Pledge of
+  Absolution, Reverie, Safrin's Resolve, The Biting Gale, Vow of Naoma, Zaida's Longevity. Not via the trade API
+  (owner's rule: rate-limit risk). An upstream data update that brings real icons replaces these lines: take theirs.
 - Next: work through the rest of the 1.0 checklist.
