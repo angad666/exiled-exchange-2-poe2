@@ -4558,17 +4558,17 @@
 {"name": "Zerphi's Serape", "refName": "Zerphi's Serape", "namespace": "UNIQUE", "unique": {"base": "Runemastered Torment Jacket"}, "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9VbmlxdWVzL1plcnBoaXNTZXJhcGUiLCJ3IjoyLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/fa8daac03a/ZerphisSerape.png", "tags": ["dex_int_armour", "runeforged"], "w": 2, "h": 3}
 {"name": "Zerphi's Serape", "refName": "Zerphi's Serape", "namespace": "UNIQUE", "unique": {"base": "Scalper's Jacket"}, "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9VbmlxdWVzL1plcnBoaXNTZXJhcGUiLCJ3IjoyLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/fa8daac03a/ZerphisSerape.png", "tags": ["dex_int_armour", "vaal_basetype"], "w": 2, "h": 3}
 {"name": "Zerphi's Serape", "refName": "Zerphi's Serape", "namespace": "UNIQUE", "unique": {"base": "Runemastered Scalper's Jacket"}, "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9VbmlxdWVzL1plcnBoaXNTZXJhcGUiLCJ3IjoyLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/fa8daac03a/ZerphisSerape.png", "tags": ["dex_int_armour", "vaal_basetype", "runeforged"], "w": 2, "h": 3}
-{"namespace": "UNIQUE", "unique": {"base": "Plate Belt"}, "icon": "%NOT_FOUND%", "tags": [], "w": 2, "h": 1}
-{"namespace": "UNIQUE", "unique": {"base": "Ring"}, "icon": "%NOT_FOUND%", "tags": [], "w": 1, "h": 1}
-{"namespace": "UNIQUE", "unique": {"base": "Ring"}, "icon": "%NOT_FOUND%", "tags": [], "w": 1, "h": 1}
-{"namespace": "UNIQUE", "unique": {"base": "Ring"}, "icon": "%NOT_FOUND%", "tags": [], "w": 1, "h": 1}
-{"namespace": "UNIQUE", "unique": {"base": "Burnished Gauntlets"}, "icon": "%NOT_FOUND%", "tags": ["str_dex_armour", "oriath_basetype"], "w": 2, "h": 2}
-{"namespace": "UNIQUE", "unique": {"base": "Runemastered Burnished Gauntlets"}, "icon": "%NOT_FOUND%", "tags": ["str_dex_armour", "runeforged"], "w": 2, "h": 2}
-{"namespace": "UNIQUE", "unique": {"base": "Rusted Greathelm"}, "icon": "%NOT_FOUND%", "tags": ["str_armour", "ezomyte_basetype"], "w": 2, "h": 2}
-{"namespace": "UNIQUE", "unique": {"base": "Runemastered Rusted Greathelm"}, "icon": "%NOT_FOUND%", "tags": ["str_armour", "ezomyte_basetype", "runeforged"], "w": 2, "h": 2}
-{"namespace": "UNIQUE", "unique": {"base": "Shaman Mantle"}, "icon": "%NOT_FOUND%", "tags": ["str_int_armour", "maraketh_basetype"], "w": 2, "h": 3}
-{"namespace": "UNIQUE", "unique": {"base": "Runemastered Shaman Mantle"}, "icon": "%NOT_FOUND%", "tags": ["str_int_armour", "maraketh_basetype", "runeforged"], "w": 2, "h": 3}
-{"namespace": "UNIQUE", "unique": {"base": "Full Plate"}, "icon": "%NOT_FOUND%", "tags": ["str_armour", "vaal_basetype"], "w": 2, "h": 3}
-{"namespace": "UNIQUE", "unique": {"base": "Runemastered Full Plate"}, "icon": "%NOT_FOUND%", "tags": ["str_armour", "vaal_basetype", "runeforged"], "w": 2, "h": 3}
-{"namespace": "UNIQUE", "unique": {"base": "Wayfarer Jacket"}, "icon": "%NOT_FOUND%", "tags": ["dex_int_armour", "maraketh_basetype"], "w": 2, "h": 3}
-{"namespace": "UNIQUE", "unique": {"base": "Runemastered Wayfarer Jacket"}, "icon": "%NOT_FOUND%", "tags": ["dex_int_armour", "maraketh_basetype", "runeforged"], "w": 2, "h": 3}
+{"name": "Molten Tenet", "refName": "Molten Tenet", "namespace": "UNIQUE", "unique": {"base": "Plate Belt"}, "icon": "%NOT_FOUND%", "tags": [], "w": 2, "h": 1}
+{"name": "Eshtera's Path", "refName": "Eshtera's Path", "namespace": "UNIQUE", "unique": {"base": "Ring"}, "icon": "%NOT_FOUND%", "tags": [], "w": 1, "h": 1}
+{"name": "Safrin's Resolve", "refName": "Safrin's Resolve", "namespace": "UNIQUE", "unique": {"base": "Ring"}, "icon": "%NOT_FOUND%", "tags": [], "w": 1, "h": 1}
+{"name": "Zaida's Longevity", "refName": "Zaida's Longevity", "namespace": "UNIQUE", "unique": {"base": "Ring"}, "icon": "%NOT_FOUND%", "tags": [], "w": 1, "h": 1}
+{"name": "Pledge of Absolution", "refName": "Pledge of Absolution", "namespace": "UNIQUE", "unique": {"base": "Burnished Gauntlets"}, "icon": "%NOT_FOUND%", "tags": ["str_dex_armour", "oriath_basetype"], "w": 2, "h": 2}
+{"name": "Pledge of Absolution", "refName": "Pledge of Absolution", "namespace": "UNIQUE", "unique": {"base": "Runemastered Burnished Gauntlets"}, "icon": "%NOT_FOUND%", "tags": ["str_dex_armour", "runeforged"], "w": 2, "h": 2}
+{"name": "Horns of Brynden", "refName": "Horns of Brynden", "namespace": "UNIQUE", "unique": {"base": "Rusted Greathelm"}, "icon": "%NOT_FOUND%", "tags": ["str_armour", "ezomyte_basetype"], "w": 2, "h": 2}
+{"name": "Horns of Brynden", "refName": "Horns of Brynden", "namespace": "UNIQUE", "unique": {"base": "Runemastered Rusted Greathelm"}, "icon": "%NOT_FOUND%", "tags": ["str_armour", "ezomyte_basetype", "runeforged"], "w": 2, "h": 2}
+{"name": "Reverie", "refName": "Reverie", "namespace": "UNIQUE", "unique": {"base": "Shaman Mantle"}, "icon": "%NOT_FOUND%", "tags": ["str_int_armour", "maraketh_basetype"], "w": 2, "h": 3}
+{"name": "Reverie", "refName": "Reverie", "namespace": "UNIQUE", "unique": {"base": "Runemastered Shaman Mantle"}, "icon": "%NOT_FOUND%", "tags": ["str_int_armour", "maraketh_basetype", "runeforged"], "w": 2, "h": 3}
+{"name": "The Biting Gale", "refName": "The Biting Gale", "namespace": "UNIQUE", "unique": {"base": "Full Plate"}, "icon": "%NOT_FOUND%", "tags": ["str_armour", "vaal_basetype"], "w": 2, "h": 3}
+{"name": "The Biting Gale", "refName": "The Biting Gale", "namespace": "UNIQUE", "unique": {"base": "Runemastered Full Plate"}, "icon": "%NOT_FOUND%", "tags": ["str_armour", "vaal_basetype", "runeforged"], "w": 2, "h": 3}
+{"name": "Vow of Naoma", "refName": "Vow of Naoma", "namespace": "UNIQUE", "unique": {"base": "Wayfarer Jacket"}, "icon": "%NOT_FOUND%", "tags": ["dex_int_armour", "maraketh_basetype"], "w": 2, "h": 3}
+{"name": "Vow of Naoma", "refName": "Vow of Naoma", "namespace": "UNIQUE", "unique": {"base": "Runemastered Wayfarer Jacket"}, "icon": "%NOT_FOUND%", "tags": ["dex_int_armour", "maraketh_basetype", "runeforged"], "w": 2, "h": 3}

@@ -197,4 +197,11 @@ inventories (`character-window/get-items`), i18n for other languages (they fall 
   FullCampaign specs). Version 1.0.203, released. Prices need no repo update: EE2 fetches poe.ninja
   data live through `api.exiledexchange2.dev/proxy` (Prices.ts). Upstream `dev` also has an
   item-drop.json refresh and drops the bundled copy (fetched from the proxy); not on master yet.
+- 2026-12-19 **v1.0.204**: 9 uniques were not recognised ("item.unknown"): upstream's 1.0.103 data has 14 UNIQUE
+  rows with no name (data builder missed their Words), still so on upstream `dev`. Named by hand in
+  `renderer/public/data/en/items.ndjson` from GGG's trade data (`/api/trade2/data/items`, unique name + base):
+  Eshtera's Path, Safrin's Resolve, Zaida's Longevity (Ring), Molten Tenet (Plate Belt), Horns of Brynden, Pledge
+  of Absolution, Reverie, The Biting Gale, Vow of Naoma (plain + Runemastered base). Other languages still nameless.
+  Check after every upstream data update: trade-data uniques minus `items.ndjson` UNIQUE names should be empty,
+  and no UNIQUE row without a name; an upstream data update may overwrite these lines (take theirs if named).
 - Next: work through the rest of the 1.0 checklist.
