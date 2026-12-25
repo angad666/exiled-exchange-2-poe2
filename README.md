@@ -5,7 +5,7 @@ fork of [Awakened PoE Trade](https://github.com/SnosMe/awakened-poe-trade)), bui
 source with fixes for Path of Exile 2 1.0 items. Hotkeys, settings and behaviour are the same as the
 official app.
 
-**Download:** grab `Exiled-Exchange-2-Setup-1.0.205.exe` (or newer) from the
+**Download:** grab `Exiled-Exchange-2-Setup-1.0.206.exe` (or newer) from the
 [latest release](https://github.com/angad666/exiled-exchange-2-poe2/releases/latest) and run it.
 Installing over the official app keeps your settings. Windows may show a SmartScreen warning
 because the installer isn't code-signed: click *More info → Run anyway*.

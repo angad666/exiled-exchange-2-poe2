@@ -212,4 +212,18 @@ inventories (`character-window/get-items`), i18n for other languages (they fall 
   (no name -> art link in the game data): Caged Mammoth, Demigod's Virtue, Eshtera's Path, Molten Tenet, Pledge of
   Absolution, Reverie, Safrin's Resolve, The Biting Gale, Vow of Naoma, Zaida's Longevity. Not via the trade API
   (owner's rule: rate-limit risk). An upstream data update that brings real icons replaces these lines: take theirs.
+- 2026-12-25 **v1.0.206**: PoE2 **1.0.1** data (game patch 1.0.1.2.2), which upstream did not have yet on any branch.
+  Added in all 10 languages: Goldshaper, Gatecrasher, Zalatl's Ire, Anoint in Blood, Bat Idol, Bloodbound Essence,
+  Essence of the Sanguar, Enriched Crimson / Bloodstone Amulet, Toxic Residue, Scattered Fragments, the new
+  Runeforged / Runemastered bases and unique variants, 43 stats, 11 trade ids, 3 notables, reworded lines (Winter's Bite,
+  Requires no charge, trap Cooldown uses); renamed trade tags (Sanguar Oil / Resin / Thread). Icons for the uniques that
+  had none come from poe.ninja's data; `images/items/` holds 4 icons from the game files (DDS there is RGBA: ffmpeg swaps
+  red and blue, decode the raw pixels). Spec: `renderer/specs/Parser/patch-1.0.1.test.ts`.
+  Cherry-picked upstream `dev` 75d3df6f, 949d4a76, b4fbacd1, 83b76fbf, ae47e3bf, dc19510b (Mageblood filter, normalised
+  greater/perfect prices, drops); left out 1c84d62f (unfinished counter widget).
+  How: dataParser in a scratch copy with `"patch"` instead of `"steam"` in config.json, then a line-by-line merge that
+  only adds rows, ids and matchers (upstream's released data is built by a newer private parser: do not overwrite it with
+  this one's output). The parser copy needed: pandas < 3, column names CritChance / Bosses_MonsterVarietiesKeys,
+  "crafted" in MOD_TYPES, "Turkish" in the language names, forgemarked ids skipped, value-only augment matchers.
+  Static trade data (`/api/trade2/data/*`) only, no trade searches. An upstream 1.0.1 data update replaces all this: take theirs.
 - Next: work through the rest of the 1.0 checklist.
