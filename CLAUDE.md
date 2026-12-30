@@ -226,4 +226,12 @@ inventories (`character-window/get-items`), i18n for other languages (they fall 
   this one's output). The parser copy needed: pandas < 3, column names CritChance / Bosses_MonsterVarietiesKeys,
   "crafted" in MOD_TYPES, "Turkish" in the language names, forgemarked ids skipped, value-only augment matchers.
   Static trade data (`/api/trade2/data/*`) only, no trade searches. An upstream 1.0.1 data update replaces all this: take theirs.
+- 2026-12-30 **v1.0.207**: merged upstream **master** at v1.0.105 (bulk exchange API deprecated: off by default, needs a login
+  in the built-in browser; socket count fix for increased effect of socketed items; Counter widget; Turkish; config v38).
+  Upstream's own 1.0.1 data replaces ours in every language (it has all our trade ids and ~475 more stat lines). Kept on top:
+  names for the 14 UNIQUE rows upstream still ships without one (en only, icons in every language) and art for Toxic Residue /
+  Scattered Fragments. Dropped: Runemastered Torment Jacket (not in game data 1.0.1.2.3) and the Wombgift trade tags (as upstream).
+  Upstream now has real icons, so 59 of the 60 files in `renderer/public/images/uniques/` and RogueExileAmulet1/2 in
+  `images/items/` are unused. Merge tip: `-X ignore-cr-at-eol` (some files here were committed with CRLF); resolve ndjson with
+  `git checkout --theirs`, then re-apply the names.
 - Next: work through the rest of the 1.0 checklist.

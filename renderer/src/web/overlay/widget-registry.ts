@@ -13,6 +13,7 @@ import WidgetXpTracker from "../leveling/WidgetXpTracker.vue";
 import WidgetNotepad from "../notepad/WidgetNotepad.vue";
 import WidgetLibrary from "../library/WidgetLibrary.vue";
 import WidgetWealth from "../wealth/WidgetWealth.vue";
+import WidgetCounter from "../counter/WidgetCounter.vue";
 
 type WidgetComponent = Component & { widget: WidgetSpec };
 
@@ -39,3 +40,4 @@ registry.widgets.push(WidgetDelveGrid as unknown as WidgetComponent);
 registry.widgets.push(WidgetNotepad as unknown as WidgetComponent);
 registry.widgets.push(WidgetLibrary as unknown as WidgetComponent);
 registry.widgets.push(WidgetWealth as unknown as WidgetComponent);
+registry.widgets.push(WidgetCounter as unknown as WidgetComponent);

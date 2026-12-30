@@ -713,6 +713,17 @@ function upgradeConfig(_config: Config): Config {
     config.configVersion = 37;
   }
 
+  if (config.configVersion < 38) {
+    // NOTE: v0.16.8? || poe1.0.0 (pre-release)
+    const itemCheck = config.widgets.find(
+      (w) => w.wmType === "price-check",
+    ) as widget.PriceCheckWidget;
+    itemCheck.bulkApi = false;
+    itemCheck.bulkApiHintShow = 10;
+
+    config.configVersion = 38;
+  }
+
   // PoE2 1.0 fork: wealth tracker widget. Keyed on presence, not configVersion, so it
   // survives upstream adding its own config versions.
   if (!config.widgets.some((w) => w.wmType === "wealth")) {
@@ -721,6 +732,7 @@ function upgradeConfig(_config: Config): Config {
       wmId: Math.max(0, ...config.widgets.map((_) => _.wmId)) + 1,
     });
   }
+
   /* eslint-enable */
 
   return config as unknown as Config;
