@@ -234,4 +234,8 @@ inventories (`character-window/get-items`), i18n for other languages (they fall 
   Upstream now has real icons, so 59 of the 60 files in `renderer/public/images/uniques/` and RogueExileAmulet1/2 in
   `images/items/` are unused. Merge tip: `-X ignore-cr-at-eol` (some files here were committed with CRLF); resolve ndjson with
   `git checkout --theirs`, then re-apply the names.
+- 2027-01-01 **v1.0.208**: merged upstream **master** at v1.0.106 (trade site's "query too complex" error explained with a link to
+  the built-in browser login; note when a result list is inexact; search info popover with complexity; Shift = 10x step on
+  stat rolls; Mageblood duplicate filter only on by default when the built-in browser is enabled). Only version strings
+  conflicted; no game data or dependency changes.
 - Next: work through the rest of the 1.0 checklist.
